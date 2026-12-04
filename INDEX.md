@@ -15,7 +15,7 @@ Goal: A send-plan CSV (appointment, channel, send_at) with reminders at chosen o
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 1/1 via local-python · reliability 3/4
+- checks: L2 test-verified · 1/1 via local-python · reliability 9/10
 
 ### appointment-slot-scheduler 1.0.0
 
@@ -27,7 +27,7 @@ Goal: A schedule CSV (request, clinician, start, end) that fits requests into av
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 1/1 via local-python · reliability 3/5
+- checks: L2 test-verified · 1/1 via local-python · reliability 9/11
 
 ### claims-csv-validate 1.0.0
 
@@ -39,7 +39,7 @@ Goal: A per-line error list for a claims CSV: invalid ICD-10-CM code shape, CPT/
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 1/1 via local-python · reliability 4/4
+- checks: L2 test-verified · 1/1 via local-python · reliability 10/10
 
 ### deidentify-clinical-text 1.0.0
 
@@ -51,7 +51,7 @@ Goal: A redacted copy of free text with HIPAA Safe Harbor style identifiers repl
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 2/2 via local-python · reliability 3/4
+- checks: L2 test-verified · 2/2 via local-python · reliability 9/10
 
 ### intake-form-normalize 1.0.0
 
@@ -63,7 +63,7 @@ Goal: A JSON record from a key: value intake form export with normalised DOB (IS
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 1/1 via local-python · reliability 4/4
+- checks: L2 test-verified · 1/1 via local-python · reliability 10/10
 
 ### no-show-report 1.0.0
 
@@ -75,5 +75,5 @@ Goal: A no-show rate table (overall, by weekday, by hour band, by visit type) fr
 - keys: none
 - tools: python3
 - tested with: claude-opus-4
-- checks: L2 test-verified · 1/1 via local-python · reliability 4/4
+- checks: L2 test-verified · 1/1 via local-python · reliability 10/10
 <!-- lp:generated:end -->

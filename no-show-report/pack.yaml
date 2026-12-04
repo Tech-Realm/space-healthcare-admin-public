@@ -1,0 +1,31 @@
+name: no-show-report
+version: 1.0.0
+category: healthcare-admin
+summary: "Measure appointment no-show rates by weekday, hour band and visit type and suggest where to overbook"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: no-show-analysis
+outcome: "A no-show rate table (overall, by weekday, by hour band, by visit type) from appointment history, with the slots whose rate is above a threshold flagged as overbooking candidates."
+inputs: "history CSV: start,visit_type,status (attended|no-show|cancelled)"
+tools: [python3]
+compute: own
+domain_knowledge: "No-show rate = no-shows / (attended + no-shows); late cancellations tracked separately; targeted overbooking where rates are high."
+verification: L2
+evidence: "outcome/results.json (run r_72885d2368, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.08s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/noshow.py history.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; data stays on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

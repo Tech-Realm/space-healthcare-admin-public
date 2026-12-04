@@ -1,0 +1,6 @@
+checks:
+  - name: normalised
+    run: "python3 code/intake.py outcome/fixtures/form.txt | python3 -c \"import json,sys;r=json.load(sys.stdin);print(r['dob'],r['phone'],r['allergies'],len(r['medications']),r['missing'],r['consent'])\""
+    expect_stdout: "1980-03-04 +15550100123 [] 2 ['insurance_id'] True"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

@@ -1,0 +1,9 @@
+id: healthcare-admin-public
+title: "Healthcare admin (public packs)"
+category: business
+category_title: "Business"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the healthcare-admin space: 6 complete public packs."
+license: MIT
+env: []

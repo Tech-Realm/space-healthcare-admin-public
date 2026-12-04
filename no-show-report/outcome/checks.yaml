@@ -1,0 +1,6 @@
+checks:
+  - name: rates
+    run: "python3 code/noshow.py outcome/fixtures/history.csv --flag 0.25 --min-n 4"
+    expect_regex: "overall +30\\.0% n=10[\\s\\S]*day:Mon +50\\.0% n=4 FLAG[\\s\\S]*day:Tue +0\\.0% n=3 low-n"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

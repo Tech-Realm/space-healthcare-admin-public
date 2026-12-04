@@ -1,0 +1,5 @@
+id,type,minutes,priority,clinician
+1,follow-up,15,routine,
+2,new-patient,20,routine,Dr-A
+3,acute,15,urgent,
+4,procedure,60,routine,

@@ -1,0 +1,31 @@
+name: claims-csv-validate
+version: 1.0.0
+category: healthcare-admin
+summary: "Pre-check a batch of claim lines for format errors (ICD-10, CPT, NPI check digit, dates, charges) before submission"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: claims-precheck
+outcome: "A per-line error list for a claims CSV: invalid ICD-10-CM code shape, CPT/HCPCS shape, NPI Luhn check digit, service date in the future or after the claim date, non-positive charge, missing fields."
+inputs: "claims CSV: claim_id,npi,icd10,cpt,dos,claim_date,charge"
+tools: [python3]
+compute: own
+domain_knowledge: "ICD-10-CM code structure (letter, digit, alnum, optional . and up to 4), CPT 5 digits / HCPCS letter+4 digits, NPI check digit = Luhn over '80840'+NPI."
+verification: L2
+evidence: "outcome/results.json (run r_74b2d4cdb9, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "3/3"
+cost: "measured: ~0.05s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/claims_check.py batch.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; data stays on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

@@ -1,0 +1,6 @@
+checks:
+  - name: errors-per-line
+    run: "python3 code/claims_check.py outcome/fixtures/batch.csv 2026-12-04 | tr '\\n' ';'"
+    expect_stdout: "C1 OK;C2 ERR npi check digit;C3 ERR icd10 shape; cpt/hcpcs shape;C4 ERR dos after claim date;C5 ERR charge <= 0;lines_with_errors=4;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

@@ -1,0 +1,9 @@
+checks:
+  - name: all-planted-ids-removed
+    run: "python3 code/deid.py outcome/fixtures/note.txt --names outcome/fixtures/names.txt 2>/dev/null | grep -cE 'Testperson|00987654|555-010|example\\.org|03/14|Alex Example|12 Sample|62704|92-year'; true"
+    expect_stdout: "0"
+  - name: clinical-content-kept
+    run: "python3 code/deid.py outcome/fixtures/note.txt --names outcome/fixtures/names.txt 2>/dev/null"
+    expect_regex: "\\[ZIP3 627\\][\\s\\S]*BP 128/82, started metformin 500 mg"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

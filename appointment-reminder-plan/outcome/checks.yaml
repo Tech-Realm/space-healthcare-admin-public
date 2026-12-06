@@ -1,0 +1,6 @@
+checks:
+  - name: plan
+    run: "python3 code/reminders.py outcome/fixtures/appts.csv --offsets 72,24 --quiet 21-08 --now 2026-12-04T10:00 | tr '\\n' ';' | tr -d '\\r'"
+    expect_stdout: "appointment,channel,offset_h,send_at,note;A1,sms,72,2026-12-05 08:00,moved after quiet hours;A1,sms,24,2026-12-07 08:00,moved after quiet hours;A2,email,72,,skipped (past);A2,email,24,2026-12-04 15:00,;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

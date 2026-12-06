@@ -1,0 +1,12 @@
+start,visit_type,status
+2026-11-02T09:00,follow-up,no-show
+2026-11-02T10:00,follow-up,attended
+2026-11-02T14:00,new,no-show
+2026-11-02T15:00,new,attended
+2026-11-03T09:00,follow-up,attended
+2026-11-03T11:00,new,attended
+2026-11-03T16:00,follow-up,attended
+2026-11-03T16:30,new,cancelled
+2026-11-04T09:00,follow-up,attended
+2026-11-04T10:00,new,no-show
+2026-11-04T14:00,follow-up,attended

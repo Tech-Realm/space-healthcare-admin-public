@@ -1,0 +1,31 @@
+name: appointment-slot-scheduler
+version: 1.0.0
+category: healthcare-admin
+summary: "Book appointment requests into clinicians' free slots by priority and list what could not be booked"
+needs: {env: [], tools: [python3]}
+tested_with: [claude-opus-4]
+license: MIT
+rights: "Our own code and spec, written from public docs/standard practice; synthetic fixtures only"
+status: tested
+level: L2
+public_candidate: true
+outcome_id: appointment-scheduling
+outcome: "A schedule CSV (request, clinician, start, end) that fits requests into availability windows (urgent first, then by request time), with buffer minutes, plus an unbooked list."
+inputs: "availability CSV (clinician,date,start,end) + requests CSV (id,type,minutes,priority,clinician?)"
+tools: [python3]
+compute: own
+domain_knowledge: "Clinic scheduling basics: slot length by visit type, urgent-first triage, buffer between visits, clinician preference."
+verification: L2
+evidence: "outcome/results.json (run r_25c73fe3d1, route local-python, 2026-12-04; 1 checks passed)"
+reliability: "2/4"
+cost: "measured: ~0.09s local compute per run, API $0 (free route local-python)"
+compatibility: "macOS 14+/Linux, Python 3.9+"
+routes:
+  - id: local-python
+    cost: free
+    run: "python3 code/schedule.py availability.csv requests.csv"
+    needs: {tools: [python3], env: []}
+    note: "stdlib Python; data stays on this machine"
+paid_required: false
+own_route: local-python
+authored_by: agent:content

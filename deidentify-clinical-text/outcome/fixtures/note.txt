@@ -1,0 +1,5 @@
+SYNTHETIC NOTE (fictional person)
+Patient: Jane Testperson, MRN: 00987654, seen 03/14/2026 by Dr. Alex Example.
+Phone 555-010-0199, email jane.test@example.org.
+Address 12 Sample Street, Springfield 62704
+A 92-year-old with BP 128/82, started metformin 500 mg twice daily.

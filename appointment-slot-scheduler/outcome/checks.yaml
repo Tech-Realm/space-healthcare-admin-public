@@ -1,0 +1,6 @@
+checks:
+  - name: urgent-first-and-unbooked
+    run: "python3 code/schedule.py outcome/fixtures/availability.csv outcome/fixtures/requests.csv --buffer 5 | tr '\\n' ';' | tr -d '\\r'"
+    expect_stdout: "request,type,clinician,start,end;3,acute,Dr-A,2026-12-07 09:00,09:15;1,follow-up,Dr-A,2026-12-07 09:20,09:35;2,new-patient,Dr-A,2026-12-07 09:40,10:00;unbooked=4;"
+rubric:
+  - "The output answers the goal for a real input, not just the fixture."

@@ -1,0 +1,44 @@
+name: healthcare-admin-toolkit
+version: 1.0.0
+category: business
+summary: "4 small healthcare admin tools in one pack, each with its own spec, fixture and check: appointment-reminder-plan, appointment-slot-scheduler, intake-form-normalize, no-show-report."
+featured: false
+tier: useful
+saves: "Looking for and vetting 4 separate small packs: one install, one set of checks."
+insight: "Each tool is small on its own; together, with fixtures and checks, they cover the routine healthcare admin jobs an agent otherwise rewrites each time."
+needs:
+  env: []
+  tools: ["python3"]
+tested_with: ["claude-fable-5-2"]
+license: MIT
+rights: "Our own spec and code (TechRealm), MIT."
+status: tested
+proven: true
+public_candidate: true
+keys_required: none
+routes:
+  - id: local
+    cost: free
+    needs: {env: [], tools: ["python3"]}
+    description: "Runs on your own machine with the tools listed"
+    note: "cost: USD 0"
+level: L0
+outcome_id: "healthcare-admin-toolkit"
+outcome: "Any of 4 healthcare admin jobs done by a checked tool, see spec/SPEC.md for the list."
+inputs: "see spec/SPEC.md Steps"
+tools: "python3"
+compute: own
+domain_knowledge: "spec/SPEC.md"
+evidence: "examples/ + outcome/EVIDENCE.md"
+compatibility: "macOS and Linux; Python 3.9+"
+paid_required: false
+own_route: local
+authored_by: agent:packs
+permissions:
+  network: "none"
+  paths: "the files you pass and each tool's own output folder"
+  keys: "none"
+  side_effects: "none"
+rubric:
+  - "Each tool's result is correct on a file of your own."
+replaces: ["healthcare-admin-public/appointment-reminder-plan", "healthcare-admin-public/appointment-slot-scheduler", "healthcare-admin-public/intake-form-normalize", "healthcare-admin-public/no-show-report"]
